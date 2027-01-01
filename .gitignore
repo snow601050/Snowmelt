@@ -1,0 +1,8 @@
+.godot/
+*.exe
+*.pck
+*.log
+*.blend1
+export_credentials.cfg
+*.tmp
+/*.png
