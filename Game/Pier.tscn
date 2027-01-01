@@ -1,0 +1,40 @@
+[gd_scene load_steps=5 format=3]
+
+[ext_resource type="Script" path="res://pier.gd" id="1"]
+[ext_resource type="PackedScene" path="res://assets/pier.glb" id="2"]
+[ext_resource type="PackedScene" path="res://assets/frost.glb" id="3"]
+[ext_resource type="Script" path="res://hud.gd" id="4"]
+
+[node name="GelatoPier" type="Node3D"]
+script = ExtResource("1")
+
+[node name="Pier" parent="." instance=ExtResource("2")]
+
+[node name="Player" type="CharacterBody3D" parent="."]
+floor_snap_length = 0.25
+
+[node name="Frost" parent="Player" instance=ExtResource("3")]
+
+[node name="Camera" type="Camera3D" parent="."]
+position = Vector3(0,5.8,7.6)
+fov = 62.0
+far = 260.0
+
+[node name="Sun" type="DirectionalLight3D" parent="."]
+rotation_degrees = Vector3(-54, -36, 0)
+light_color = Color(1,0.94,0.82,1)
+light_energy = 1.12
+shadow_enabled = true
+directional_shadow_max_distance = 60.0
+shadow_bias = 0.045
+shadow_blur = 1.7
+
+[node name="Overlay" type="CanvasLayer" parent="."]
+
+[node name="HUD" type="Control" parent="Overlay"]
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+mouse_filter = 2
+script = ExtResource("4")
+
